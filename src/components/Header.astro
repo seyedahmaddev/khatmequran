@@ -1,0 +1,116 @@
+---
+import Logo from '@/components/Logo.astro';
+import Icon from '@/components/Icon.astro';
+import { mainNav, site } from '@/config/site';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  if (href === '/order') return pathname === '/order';
+  if (href === '/order/new') return pathname === '/order/new';
+  if (href === '/blog') return pathname === '/blog' || pathname.startsWith('/blog/');
+  return pathname === href;
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-stone-200/70 bg-stone-50/85 backdrop-blur-md">
+  <div class="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
+    <a href="/" class="flex shrink-0 items-center gap-3 no-underline" aria-label={`${site.name} - صفحه اصلی`}>
+      <Logo class="h-10 w-10 text-brand-800 sm:h-11 sm:w-11" />
+      <span class="flex flex-col leading-tight">
+        <span class="text-base font-extrabold text-brand-950 sm:text-lg">{site.name}</span>
+        <span class="text-[11px] font-medium text-stone-500">سفارش و مدیریت ختم قرآن</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="منوی اصلی">
+      {
+        mainNav
+          .filter((item) => item.href !== '/order/new')
+          .map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors',
+                isActive(item.href)
+                  ? 'bg-brand-100 text-brand-900'
+                  : 'text-stone-600 hover:bg-stone-200/70 hover:text-brand-900',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/order/new" class="btn-primary hidden sm:inline-flex">
+        ثبت سفارش
+        <Icon name="arrow" class="h-4 w-4" />
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-stone-300 bg-white text-brand-900 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="باز کردن منوی اصلی"
+      >
+        <Icon name="menu" class="h-5 w-5" id="menu-icon-open" />
+        <Icon name="close" class="hidden h-5 w-5" id="menu-icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-stone-200 bg-stone-50 md:hidden">
+    <nav class="container-page flex flex-col gap-1 py-4" aria-label="منوی موبایل">
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-lg px-3 py-2.5 text-sm font-medium no-underline',
+              isActive(item.href)
+                ? 'bg-brand-100 text-brand-900'
+                : 'text-stone-700 hover:bg-stone-200/70',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'بستن منوی اصلی' : 'باز کردن منوی اصلی');
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+  }
+
+  toggle?.addEventListener('click', () => {
+    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+</script>

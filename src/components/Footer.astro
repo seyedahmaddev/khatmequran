@@ -1,0 +1,163 @@
+---
+import Logo from "@/components/Logo.astro";
+import Icon from "@/components/Icon.astro";
+import { site } from "@/config/site";
+
+const year = new Date().getFullYear();
+const { email, phone, address } = site.contact;
+const hasContact = Boolean(email || phone || address);
+
+const quickLinks = [
+  { label: "خانه", href: "/" },
+  { label: "مراحل سفارش", href: "/order" },
+  { label: "ثبت سفارش", href: "/order/new" },
+  { label: "وبلاگ", href: "/blog" },
+];
+
+const serviceLinks = [
+  { label: "ختم کامل قرآن", href: "/order/new" },
+  { label: "ختم یک یا چند جزء", href: "/order/new" },
+  { label: "ختم سوره", href: "/order/new" },
+  { label: "ختم هدیه ثواب", href: "/order/new" },
+];
+
+const socialLinks = [
+  { label: "اینستاگرام", href: site.social.instagram },
+  { label: "تلگرام", href: site.social.telegram },
+  { label: "واتساپ", href: site.social.whatsapp },
+  { label: "بله", href: site.social.bale },
+  { label: "ایتا", href: site.social.eitaa },
+].filter((item) => item.href);
+---
+
+<footer class="mt-auto border-t border-stone-200 bg-brand-950 text-stone-300">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="space-y-4">
+      <a
+        href="/"
+        class="flex items-center gap-3 no-underline"
+        aria-label={`${site.name} - صفحه اصلی`}
+      >
+        <Logo class="h-11 w-11 text-brand-900" />
+        <span class="text-lg font-extrabold text-white">{site.name}</span>
+      </a>
+      <p class="text-sm leading-7 text-stone-400">{site.description}</p>
+    </div>
+
+    <nav aria-labelledby="footer-quick-title">
+      <h2 id="footer-quick-title" class="mb-4 text-sm font-bold text-gold-300">
+        دسترسی سریع
+      </h2>
+      <ul class="space-y-2.5 text-sm">
+        {quickLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-stone-300 no-underline transition-colors hover:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-services-title">
+      <h2
+        id="footer-services-title"
+        class="mb-4 text-sm font-bold text-gold-300"
+      >
+        خدمات
+      </h2>
+      <ul class="space-y-2.5 text-sm">
+        {serviceLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-stone-300 no-underline transition-colors hover:text-white"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="mb-4 text-sm font-bold text-gold-300">ارتباط با ما</h2>
+      {hasContact ? (
+        <ul class="space-y-3 text-sm">
+          {phone && (
+            <li class="flex items-start gap-2">
+              <Icon
+                name="phone"
+                class="mt-0.5 h-4 w-4 shrink-0 text-gold-300"
+              />
+              <a
+                href={`tel:${phone}`}
+                class="text-stone-300 no-underline hover:text-white"
+                dir="ltr"
+              >
+                {phone}
+              </a>
+            </li>
+          )}
+          {email && (
+            <li class="flex items-start gap-2">
+              <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+              <a
+                href={`mailto:${email}`}
+                class="text-stone-300 no-underline hover:text-white"
+                dir="ltr"
+              >
+                {email}
+              </a>
+            </li>
+          )}
+          {address && (
+            <li class="flex items-start gap-2">
+              <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+              <span class="leading-6 text-stone-300">{address}</span>
+            </li>
+          )}
+        </ul>
+      ) : (
+        <p class="text-sm leading-7 text-stone-400">
+          اطلاعات تماس هنوز نهایی نشده است. برای پیگیری از
+          <a
+            href="/contact"
+            class="mx-1 font-semibold text-gold-300 underline hover:text-gold-200"
+          >
+            صفحه تماس
+          </a>
+          استفاده کنید.
+        </p>
+      )}
+      {socialLinks.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-3 text-sm">
+          {socialLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="rounded-lg border border-white/15 px-3 py-1.5 text-stone-300 no-underline transition-colors hover:border-gold-300 hover:text-white"
+                rel="noopener noreferrer nofollow"
+                target="_blank"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-5 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year} {site.name} — تمامی حقوق محفوظ است.
+      </p>
+      <p>ساخته‌شده با Astro و Tailwind CSS</p>
+    </div>
+  </div>
+</footer>

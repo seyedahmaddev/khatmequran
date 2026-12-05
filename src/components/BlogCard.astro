@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/Icon.astro';
+import { formatDate } from '@/lib/date';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headingLevel?: 2 | 3;
+}
+
+const { post, headingLevel = 3 } = Astro.props;
+const href = `/blog/${post.id}`;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class="group flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+  <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+    {
+      post.data.tags.length > 0 && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.tags.slice(0, 2).join('، ')}</span>
+        </>
+      )
+    }
+  </div>
+
+  <Heading class="text-lg leading-8">
+    <a href={href} class="text-brand-950 no-underline transition-colors group-hover:text-brand-700">
+      {post.data.title}
+    </a>
+  </Heading>
+
+  <p class="mt-3 flex-1 text-sm leading-7 text-stone-600">{post.data.description}</p>
+
+  <a
+    href={href}
+    class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 no-underline hover:text-brand-900"
+    aria-label={`ادامه مطلب: ${post.data.title}`}
+  >
+    ادامه مطلب
+    <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+  </a>
+</article>

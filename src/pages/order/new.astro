@@ -1,0 +1,567 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<BaseLayout
+  title="ثبت سفارش ختم قرآن"
+  description="فرم ثبت سفارش ختم قرآن با اعتبارسنجی کامل سمت کاربر. اطلاعات شما فقط برای پیگیری سفارش استفاده می‌شود."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "ثبت سفارش ختم قرآن",
+    inLanguage: "fa-IR",
+  }}
+>
+  <section class="border-b border-stone-200 bg-white">
+    <div class="container-page py-10 sm:py-12">
+      <Breadcrumbs
+        items={[
+          { label: "خانه", href: "/" },
+          { label: "مراحل سفارش", href: "/order" },
+          { label: "ثبت سفارش" },
+        ]}
+      />
+      <div class="mt-6 max-w-3xl">
+        <p class="eyebrow mb-4">فرم سفارش</p>
+        <h1 class="text-3xl leading-tight sm:text-4xl">ثبت سفارش ختم قرآن</h1>
+        <p class="mt-4 text-base leading-8 text-stone-600 sm:text-lg">
+          اطلاعات زیر را با دقت وارد کنید. فیلدهای ستاره‌دار الزامی هستند. پس از
+          ثبت، درخواست شما بررسی و برای هماهنگی با شما تماس گرفته می‌شود.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid gap-8 lg:grid-cols-[1.6fr_0.9fr] lg:items-start">
+      <div id="order-form-panel">
+        <div
+          id="form-error-summary"
+          class="mb-6 hidden rounded-2xl border border-red-200 bg-red-50 p-5"
+          role="alert"
+          tabindex="-1"
+        >
+          <p class="flex items-center gap-2 text-sm font-bold text-red-800">
+            <Icon name="shield" class="h-5 w-5" />
+            لطفاً خطاهای زیر را برطرف کنید:
+          </p>
+          <ul
+            id="form-error-list"
+            class="mt-3 list-disc space-y-1 ps-6 text-sm text-red-700"
+          ></ul>
+        </div>
+
+        <form id="order-form" novalidate class="card space-y-6 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="fullName" class="field-label">
+                نام و نام خانوادگی{" "}
+                <span class="text-red-600" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                class="field-control"
+                autocomplete="name"
+                maxlength="80"
+                required
+                aria-describedby="fullName-error"
+                placeholder="مثلاً علی رضایی"
+              />
+              <p id="fullName-error" class="field-error" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="phone" class="field-label">
+                شماره تماس{" "}
+                <span class="text-red-600" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                class="field-control text-start"
+                inputmode="numeric"
+                autocomplete="tel"
+                maxlength="15"
+                dir="ltr"
+                required
+                aria-describedby="phone-error phone-hint"
+                placeholder="09xxxxxxxxx"
+              />
+              <p id="phone-hint" class="mt-1.5 text-xs text-stone-500">
+                شماره موبایل ۱۱ رقمی که با ۰۹ شروع شود.
+              </p>
+              <p id="phone-error" class="field-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="orderType" class="field-label">
+              نوع ختم{" "}
+              <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="orderType"
+              name="orderType"
+              class="field-control"
+              required
+              aria-describedby="orderType-error"
+            >
+              <option value="" selected disabled>یک گزینه را انتخاب کنید</option>
+              <option value="full">ختم کل قرآن (۴۵ میلیون تومان)</option>
+              <option value="10-1">ختم ۱۰ جزء اول (۱۵ میلیون تومان)</option>
+              <option value="10-2">ختم ۱۰ جزء دوم (۱۵ میلیون تومان)</option>
+              <option value="10-3">ختم ۱۰ جزء سوم (۱۵ میلیون تومان)</option>
+              <option value="custom-juz">انتخاب جزء‌های دلخواه (۱.۵ میلیون به ازای هر جزء)</option>
+              <option value="custom-surah">انتخاب سوره‌های دلخواه (قیمت ثابت برای هر سوره)</option>
+            </select>
+            <p id="orderType-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div id="juz-panel" class="hidden rounded-xl border border-stone-200 bg-stone-50 p-4">
+            <p class="text-sm font-semibold text-stone-700">جزء‌های مورد نظر را انتخاب کنید (۱ تا ۳۰):</p>
+            <div id="juz-checkboxes" class="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6 md:grid-cols-10"></div>
+            <p id="juz-error" class="field-error mt-2" role="alert"></p>
+          </div>
+
+          <div id="surah-panel" class="hidden rounded-xl border border-stone-200 bg-stone-50 p-4">
+            <p class="text-sm font-semibold text-stone-700">سوره‌های مورد نظر را انتخاب کنید:</p>
+            <div id="surah-checkboxes" class="mt-3 grid gap-2 sm:grid-cols-2"></div>
+            <p id="surah-error" class="field-error mt-2" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="count" class="field-label">
+              تعداد ختم{" "}
+              <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="count"
+              name="count"
+              type="number"
+              class="field-control"
+              inputmode="numeric"
+              min="1"
+              max="114"
+              step="1"
+              value="1"
+              required
+              aria-describedby="count-error count-hint"
+            />
+            <p id="count-hint" class="mt-1.5 text-xs text-stone-500">
+              عددی بین ۱ تا ۱۱۴ وارد کنید.
+            </p>
+            <p id="count-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="city" class="field-label">شهر یا استان (اختیاری)</label>
+            <input
+              id="city"
+              name="city"
+              type="text"
+              class="field-control"
+              autocomplete="address-level2"
+              maxlength="60"
+              aria-describedby="city-error"
+              placeholder="برای هماهنگی محلی، در صورت نیاز"
+            />
+            <p id="city-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="description" class="field-label">توضیحات (اختیاری)</label>
+            <textarea
+              id="description"
+              name="description"
+              class="field-control min-h-32 resize-y"
+              maxlength="1000"
+              rows="4"
+              aria-describedby="description-error description-counter"
+              placeholder="نیت، مناسبت یا هر توضیح دیگری که به هماهنگی کمک می‌کند."
+            ></textarea>
+            <div class="mt-1.5 flex items-center justify-between gap-3">
+              <p id="description-error" class="field-error mt-0" role="alert"></p>
+              <p id="description-counter" class="ms-auto text-xs text-stone-500" aria-live="polite">
+                ۰ از ۱۰۰۰
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-start gap-3">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                class="mt-1 h-5 w-5 shrink-0 rounded border-stone-300 text-brand-700 focus:ring-brand-600"
+                required
+                aria-describedby="consent-error"
+              />
+              <label for="consent" class="text-sm leading-7 text-stone-700">
+                با تماس برای بررسی و هماهنگی سفارش موافقم.{" "}
+                <span class="text-red-600" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p id="consent-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-900">
+            اطلاعات این فرم در مرورگر شما اعتبارسنجی می‌شود و سپس برای ارسال، به
+            یکی از پیام‌رسان‌های ما هدایت خواهید شد. لطفاً اطلاعات حساس مانند کد
+            ملی یا اطلاعات بانکی را وارد نکنید.
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-stone-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-stone-500">
+              فیلدهای دارای <span class="text-red-600">*</span> الزامی هستند.
+            </p>
+            <button type="submit" class="btn-primary px-6">
+              بررسی و ادامه
+              <Icon name="send" class="h-4 w-4" />
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="payment-panel"
+          class="card mt-6 hidden border-brand-200 bg-brand-50 sm:p-8"
+        >
+          <h2 class="text-xl font-bold text-brand-900">اطلاعات پرداخت</h2>
+          <p id="payment-message" class="mt-3 text-sm leading-8 text-stone-700"></p>
+
+          <div class="mt-6 space-y-3 rounded-xl border border-stone-200 bg-white p-5 text-sm leading-7 text-stone-700">
+            <p><strong>شماره کارت:</strong> <span dir="ltr" class="font-mono">6104-3386-5757-3727</span></p>
+            <p><strong>شماره حساب (بانک ملت):</strong> <span dir="ltr" class="font-mono">4876121272</span></p>
+            <p><strong>شماره شبا:</strong> <span dir="ltr" class="font-mono">IR660120020000004876121272</span></p>
+            <p><strong>به نام:</strong> سید احمد غلامی</p>
+          </div>
+
+          <p class="mt-6 text-sm leading-8 text-stone-700">
+            پس از واریز، لطفاً <strong>تصویر فیش واریزی</strong> و مشخصات خود را
+            از طریق یکی از راه‌های زیر برای ما ارسال کنید:
+          </p>
+
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a id="send-whatsapp" href="#" target="_blank" rel="noopener" class="btn-primary flex items-center justify-center gap-2">
+              <Icon name="send" class="h-4 w-4" />
+              ارسال در واتساپ
+            </a>
+            <a id="send-ble" href="#" target="_blank" rel="noopener" class="btn-primary flex items-center justify-center gap-2">
+              <Icon name="send" class="h-4 w-4" />
+              ارسال در بله
+            </a>
+            <a id="send-eitaa" href="#" target="_blank" rel="noopener" class="btn-primary flex items-center justify-center gap-2">
+              <Icon name="send" class="h-4 w-4" />
+              ارسال در ایتا
+            </a>
+            <a id="send-email" href="#" class="btn-outline flex items-center justify-center gap-2">
+              <Icon name="send" class="h-4 w-4" />
+              ارسال با ایمیل
+            </a>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-900">
+            <strong>راهنمای دسکتاپ:</strong> اگر در کامپیوتر هستید و برنامه
+            پیام‌رسان را ندارید، لطفاً ابتدا پیام‌رسان مورد نظر را نصب کنید یا از
+            نسخه وب آن استفاده کنید. همچنین می‌توانید اطلاعات را کپی کرده و
+            به‌صورت دستی برای ما ارسال کنید.
+          </div>
+        </div>
+      </div>
+
+      <aside class="space-y-5 lg:sticky lg:top-24">
+        <div class="card">
+          <h2 class="text-base">چه چیزی آماده داشته باشید؟</h2>
+          <ul class="mt-4 space-y-3 text-sm leading-7 text-stone-600">
+            {[
+              "نام و نام خانوادگی",
+              "شماره موبایل معتبر",
+              "نوع و تعداد ختم",
+              "توضیح کوتاه درباره نیت (اختیاری)",
+            ].map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-brand-600" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="flex items-center gap-2 text-base">
+            <Icon name="shield" class="h-5 w-5 text-brand-700" />
+            حریم خصوصی
+          </h2>
+          <p class="mt-3 text-sm leading-7 text-stone-600">
+            اطلاعات این فرم تنها برای پیگیری سفارش استفاده می‌شود. از وارد کردن
+            کد ملی، اطلاعات بانکی یا رمز عبور خودداری کنید.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-stone-100 p-5 text-sm leading-7 text-stone-600">
+          برای آشنایی با مراحل،
+          <a href="/order" class="font-semibold text-brand-700 underline hover:text-brand-900">
+            صفحه مراحل سفارش
+          </a>
+          را ببینید.
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  type FieldName = "fullName" | "phone" | "orderType" | "count" | "city" | "description" | "consent";
+
+  const surahs = [
+    { id: "yasin", name: "سوره یس", price: 600000 },
+    { id: "rahman", name: "سوره الرحمن", price: 400000 },
+    { id: "waqiah", name: "سوره الواقعه", price: 400000 },
+    { id: "mulk", name: "سوره الملک", price: 300000 },
+    { id: "kahf", name: "سوره الکهف", price: 1000000 },
+    { id: "anam", name: "سوره الانعام", price: 1800000 },
+    { id: "baqarah", name: "سوره البقره", price: 3600000 },
+  ];
+
+  const form = document.getElementById("order-form") as HTMLFormElement | null;
+
+  if (form) {
+    const formEl: HTMLFormElement = form;
+    const summary = document.getElementById("form-error-summary");
+    const summaryList = document.getElementById("form-error-list");
+    const counter = document.getElementById("description-counter");
+    const descriptionInput = document.getElementById("description") as HTMLTextAreaElement | null;
+    const orderTypeSelect = document.getElementById("orderType") as HTMLSelectElement;
+    const juzPanel = document.getElementById("juz-panel");
+    const surahPanel = document.getElementById("surah-panel");
+    const juzCheckboxes = document.getElementById("juz-checkboxes");
+    const surahCheckboxes = document.getElementById("surah-checkboxes");
+    const juzError = document.getElementById("juz-error");
+    const surahError = document.getElementById("surah-error");
+
+        if (juzCheckboxes) {
+      for (let i = 1; i <= 30; i++) {
+        const label = document.createElement("label");
+        label.className = "flex items-center justify-center gap-1 rounded-lg border border-stone-300 bg-white p-2 text-sm cursor-pointer hover:bg-stone-100";
+        const persianNumber = i.toLocaleString("fa-IR"); // تبدیل عدد به فارسی
+        label.innerHTML = `<input type="checkbox" name="juz" value="${i}" class="h-4 w-4 rounded border-stone-300 text-brand-700 focus:ring-brand-600" /> <span>${persianNumber}</span>`;
+        juzCheckboxes.appendChild(label);
+      }
+    }
+
+    if (surahCheckboxes) {
+      surahs.forEach((surah) => {
+        const label = document.createElement("label");
+        label.className = "flex items-center gap-2 rounded-lg border border-stone-300 bg-white p-3 text-sm cursor-pointer hover:bg-stone-100";
+        label.innerHTML = `<input type="checkbox" name="surah" value="${surah.id}" data-price="${surah.price}" class="h-4 w-4 rounded border-stone-300 text-brand-700 focus:ring-brand-600" /> <span>${surah.name} (${surah.price.toLocaleString("fa-IR")} تومان)</span>`;
+        surahCheckboxes.appendChild(label);
+      });
+    }
+
+    orderTypeSelect.addEventListener("change", () => {
+      const val = orderTypeSelect.value;
+      juzPanel?.classList.toggle("hidden", val !== "custom-juz");
+      surahPanel?.classList.toggle("hidden", val !== "custom-surah");
+    });
+
+    const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+    const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+    function normalizeDigits(value: string): string {
+      return value
+        .replace(/[۰-۹]/g, (digit) => String(persianDigits.indexOf(digit)))
+        .replace(/[٠-٩]/g, (digit) => String(arabicDigits.indexOf(digit)));
+    }
+    function getElement(name: FieldName): HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null {
+      return formEl.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+    }
+    function getErrorElement(name: FieldName): HTMLElement | null {
+      return document.getElementById(`${name}-error`);
+    }
+    function setError(name: FieldName, message: string): void {
+      const field = getElement(name);
+      const error = getErrorElement(name);
+      if (field) field.setAttribute("aria-invalid", "true");
+      if (error) { error.textContent = message; error.classList.add("is-visible"); }
+    }
+    function clearError(name: FieldName): void {
+      const field = getElement(name);
+      const error = getErrorElement(name);
+      if (field) field.removeAttribute("aria-invalid");
+      if (error) { error.textContent = ""; error.classList.remove("is-visible"); }
+    }
+    function getErrorMessage(name: FieldName): string | null {
+      const field = getElement(name);
+      if (!field) return null;
+      if (name === "consent") {
+        const checkbox = field as HTMLInputElement;
+        return checkbox.checked ? null : "برای ادامه باید با تماس هماهنگی موافقت کنید.";
+      }
+      const rawValue = field.value;
+      const value = name === "phone" || name === "count" ? normalizeDigits(rawValue) : rawValue;
+      switch (name) {
+        case "fullName": {
+          const trimmed = value.trim();
+          if (trimmed.length < 3) return "نام و نام خانوادگی را کامل وارد کنید (حداقل ۳ حرف).";
+          if (trimmed.length > 80) return "نام واردشده بیش از حد طولانی است.";
+          if (!/^[A-Za-z\u0600-\u06FF\s\u200c.'-]+$/.test(trimmed)) return "نام را فقط با حروف فارسی یا لاتین وارد کنید.";
+          return null;
+        }
+        case "phone": {
+          const digits = value.replace(/[\s-]/g, "");
+          if (!/^09\d{9}$/.test(digits)) return "شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود. مثال: 09123456789";
+          return null;
+        }
+        case "orderType": return value ? null : "نوع ختم را انتخاب کنید.";
+        case "count": {
+          const count = Number(value);
+          if (!Number.isInteger(count) || count < 1 || count > 114) return "تعداد ختم باید عددی صحیح بین ۱ تا ۱۱۴ باشد.";
+          return null;
+        }
+        case "city": return value.trim().length > 60 ? "نام شهر بیش از حد طولانی است." : null;
+        case "description": return value.length > 1000 ? "توضیحات نباید بیش از ۱۰۰۰ نویسه باشد." : null;
+        default: return null;
+      }
+    }
+    const requiredFields: FieldName[] = ["fullName", "phone", "orderType", "count", "consent"];
+    const allFields: FieldName[] = [...requiredFields, "city", "description"];
+    function validateField(name: FieldName): boolean {
+      const message = getErrorMessage(name);
+      if (message) { setError(name, message); return false; }
+      clearError(name); return true;
+    }
+    allFields.forEach((name) => {
+      const field = getElement(name);
+      if (!field) return;
+      const eventName = field instanceof HTMLSelectElement || (field instanceof HTMLInputElement && field.type === "checkbox") ? "change" : "blur";
+      field.addEventListener(eventName, () => validateField(name));
+      field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") validateField(name); });
+    });
+    if (descriptionInput && counter) {
+      const updateCounter = (): void => { counter.textContent = `${descriptionInput.value.length.toLocaleString("fa-IR")} از ۱۰۰۰`; };
+      descriptionInput.addEventListener("input", updateCounter);
+      updateCounter();
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const invalidFields: FieldName[] = [];
+      requiredFields.forEach((name) => { if (!validateField(name)) invalidFields.push(name); });
+      ["city", "description"].forEach((name) => { if (!validateField(name as FieldName)) invalidFields.push(name as FieldName); });
+
+      const selectedType = orderTypeSelect.value;
+      let juzSelected: number[] = [];
+      let surahSelected: { id: string; name: string; price: number }[] = [];
+
+      if (selectedType === "custom-juz") {
+        const checked = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="juz"]:checked'));
+        juzSelected = checked.map((el) => Number(el.value));
+        if (juzSelected.length === 0) {
+          if (juzError) { juzError.textContent = "حداقل یک جزء را انتخاب کنید."; juzError.classList.add("is-visible"); }
+          invalidFields.push("orderType");
+        } else {
+          if (juzError) { juzError.textContent = ""; juzError.classList.remove("is-visible"); }
+        }
+      }
+
+      if (selectedType === "custom-surah") {
+        const checked = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="surah"]:checked'));
+        surahSelected = checked.map((el) => ({
+          id: el.value,
+          name: surahs.find((s) => s.id === el.value)?.name || "",
+          price: Number(el.dataset.price),
+        }));
+        if (surahSelected.length === 0) {
+          if (surahError) { surahError.textContent = "حداقل یک سوره را انتخاب کنید."; surahError.classList.add("is-visible"); }
+          invalidFields.push("orderType");
+        } else {
+          if (surahError) { surahError.textContent = ""; surahError.classList.remove("is-visible"); }
+        }
+      }
+
+      if (summaryList) summaryList.replaceChildren();
+      if (invalidFields.length > 0) {
+        const labels: Record<FieldName, string> = {
+          fullName: "نام و نام خانوادگی", phone: "شماره تماس", orderType: "نوع ختم",
+          count: "تعداد ختم", city: "شهر یا استان", description: "توضیحات", consent: "موافقت با هماهنگی",
+        };
+        if (summaryList) {
+          invalidFields.forEach((name) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = `#${name}`;
+            link.className = "underline";
+            link.textContent = labels[name];
+            item.appendChild(link);
+            summaryList.appendChild(item);
+          });
+        }
+        summary?.classList.remove("hidden");
+        summary?.focus();
+        return;
+      }
+      summary?.classList.add("hidden");
+
+      const fullName = (getElement("fullName") as HTMLInputElement).value.trim();
+      const count = Number(normalizeDigits((getElement("count") as HTMLInputElement).value));
+      let basePrice = 0;
+      let detailText = "";
+
+      if (selectedType === "full") {
+        basePrice = 45000000;
+        detailText = "ختم کل قرآن";
+      } else if (selectedType === "10-1") {
+        basePrice = 15000000;
+        detailText = "ختم ۱۰ جزء اول";
+      } else if (selectedType === "10-2") {
+        basePrice = 15000000;
+        detailText = "ختم ۱۰ جزء دوم";
+      } else if (selectedType === "10-3") {
+        basePrice = 15000000;
+        detailText = "ختم ۱۰ جزء سوم";
+      } else if (selectedType === "custom-juz") {
+        basePrice = 1500000 * juzSelected.length;
+        detailText = `ختم جزء‌های: ${juzSelected.sort((a, b) => a - b).join("، ")}`;
+      } else if (selectedType === "custom-surah") {
+        basePrice = surahSelected.reduce((sum, s) => sum + s.price, 0);
+        detailText = `ختم سوره‌های: ${surahSelected.map((s) => s.name).join("، ")}`;
+      }
+
+      const totalPrice = basePrice * count;
+      const formattedPrice = totalPrice.toLocaleString("fa-IR");
+
+      const paymentMessage = `جناب آقای / سرکار خانم ${fullName}،\nبرای اجرای «${detailText}» با تعداد ${count.toLocaleString("fa-IR")}، مبلغ ${formattedPrice} تومان را از طریق اطلاعات زیر واریز کنید:\n\nشماره کارت: 6104-3386-5757-3727\nشماره حساب (بانک ملت): 4876121272\nشماره شبا: IR660120020000004876121272\nبه نام: سید احمد غلامی\n\nپس از واریز، لطفاً تصویر فیش واریزی و مشخصات خود را از طریق یکی از راه‌های زیر برای ما ارسال کنید.`;
+
+      (document.getElementById("payment-message") as HTMLElement).innerText = paymentMessage;
+
+      let messageText = `سلام و وقت بخیر.\n\n`;
+      messageText += `من ${fullName} هستم.\n`;
+      messageText += `سفارش: ${detailText}\n`;
+      messageText += `تعداد: ${count.toLocaleString("fa-IR")}\n`;
+      messageText += `مبلغ واریز شده: ${formattedPrice} تومان\n`;
+      messageText += `\nلطفاً تصویر فیش واریزی را در همین چت برای شما ارسال می‌کنم.`;
+
+      const encodedMessage = encodeURIComponent(messageText);
+      const encodedSubject = encodeURIComponent(`فیش واریزی ختم قرآن - ${fullName}`);
+
+      const waLink = `https://wa.me/989034260454?text=${encodedMessage}`;
+      const bleLink = `https://ble.ir/989034260454?text=${encodedMessage}`;
+      const eitaaLink = `https://eitaa.com/989034260454?text=${encodedMessage}`;
+      const mailLink = `mailto:ansarolquran@gmail.com?subject=${encodedSubject}&body=${encodedMessage}`;
+
+      (document.getElementById("send-whatsapp") as HTMLAnchorElement).href = waLink;
+      (document.getElementById("send-ble") as HTMLAnchorElement).href = bleLink;
+      (document.getElementById("send-eitaa") as HTMLAnchorElement).href = eitaaLink;
+      (document.getElementById("send-email") as HTMLAnchorElement).href = mailLink;
+
+      const paymentPanel = document.getElementById("payment-panel");
+      paymentPanel?.classList.remove("hidden");
+      paymentPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+</script>

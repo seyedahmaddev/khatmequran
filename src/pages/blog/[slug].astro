@@ -1,0 +1,143 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import Icon from '@/components/Icon.astro';
+import { formatDate } from '@/lib/date';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+};
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const relatedPosts = allPosts
+  .filter((item) => item.id !== post.id)
+  .filter((item) => item.data.tags.some((tag) => post.data.tags.includes(tag)))
+  .slice(0, 3);
+
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  inLanguage: 'fa-IR',
+  author: {
+    '@type': 'Organization',
+    name: post.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ختم قرآن کریم',
+  },
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  jsonLd={articleSchema}
+>
+  <section class="border-b border-stone-200 bg-white">
+    <div class="container-page py-10 sm:py-12">
+      <Breadcrumbs
+        items={[
+          { label: 'خانه', href: '/' },
+          { label: 'وبلاگ', href: '/blog' },
+          { label: post.data.title },
+        ]}
+      />
+      <div class="mt-6 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.author}</span>
+          {
+            post.data.tags.map((tag) => (
+              <span class="rounded-full bg-stone-100 px-2.5 py-1 font-medium text-stone-600">
+                {tag}
+              </span>
+            ))
+          }
+        </div>
+        <h1 class="mt-4 text-3xl leading-tight sm:text-4xl">{post.data.title}</h1>
+        <p class="mt-4 text-base leading-8 text-stone-600 sm:text-lg">{post.data.description}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.32fr_1fr] lg:items-start">
+      <aside class="space-y-5 lg:sticky lg:top-24">
+        {
+          toc.length > 0 && (
+            <nav class="card" aria-labelledby="toc-title">
+              <h2 id="toc-title" class="text-sm font-bold">فهرست مطالب</h2>
+              <ol class="mt-3 space-y-2 text-sm">
+                {toc.map((heading) => (
+                  <li class:list={[heading.depth === 3 && 'ps-3']}>
+                    <a
+                      href={`#${heading.slug}`}
+                      class="text-stone-600 no-underline hover:text-brand-700"
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="card">
+          <h2 class="text-sm font-bold">سفارش ختم قرآن</h2>
+          <p class="mt-2 text-sm leading-7 text-stone-600">
+            اگر می‌خواهید ختم قرآن سفارش دهید، فرم ثبت سفارش را تکمیل کنید.
+          </p>
+          <a href="/order/new" class="btn-primary mt-4 w-full">
+            ثبت سفارش
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        </div>
+      </aside>
+
+      <article class="article-content max-w-3xl">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  {
+    relatedPosts.length > 0 && (
+      <section class="border-t border-stone-200 bg-white py-16" aria-labelledby="related-title">
+        <div class="container-page">
+          <h2 id="related-title" class="text-2xl">مطالب مرتبط</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedPosts.map((related) => (
+              <BlogCard post={related} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

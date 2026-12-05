@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import { orderSteps, orderTypes } from '@/config/order';
+
+const preparationItems = [
+  'نام و نام خانوادگی سفارش‌دهنده',
+  'شماره تماس معتبر برای هماهنگی',
+  'نوع ختم و تعداد موردنظر',
+  'نام شهر یا استان، در صورت نیاز',
+  'توضیح کوتاه درباره نیت یا مناسبت (اختیاری)',
+];
+
+const faqItems = [
+  {
+    question: 'آیا ثبت سفارش به معنی قطعی‌شدن آن است؟',
+    answer:
+      'نه. ثبت فرم فقط درخواست شما را ایجاد می‌کند. پس از بررسی و ارتباط با شما، سفارش نهایی و تأیید می‌شود.',
+  },
+  {
+    question: 'آیا می‌توانم چند ختم را همزمان سفارش دهم؟',
+    answer:
+      'بله. در فیلد تعداد ختم، عدد موردنظر را وارد کنید. اگر ترکیب خاصی مدنظر دارید، آن را در توضیحات بنویسید.',
+  },
+  {
+    question: 'اگر بخواهم سفارشم را لغو کنم چه کنم؟',
+    answer:
+      'تا پیش از تأیید نهایی، می‌توانید از طریق صفحه تماس با ما درخواست لغو را اعلام کنید. پس از تأیید، شرایط هماهنگی اعمال می‌شود.',
+  },
+  {
+    question: 'چه اطلاعاتی را نباید در فرم بنویسم؟',
+    answer:
+      'اطلاعات حساس مانند کد ملی، اطلاعات بانکی یا رمز عبور را وارد نکنید. برای این فرم فقط نام، شماره تماس و توضیحات ضروری کافی است.',
+  },
+];
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'مراحل سفارش ختم قرآن',
+  description: 'راهنمای گام‌به‌گام ثبت سفارش ختم قرآن در این سامانه.',
+  step: orderSteps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.title,
+    text: step.description,
+  })),
+};
+---
+
+<BaseLayout
+  title="مراحل سفارش ختم قرآن"
+  description="با مراحل سفارش ختم قرآن آشنا شوید: انتخاب نوع ختم، تکمیل اطلاعات، بررسی و هماهنگی، و پیگیری تا اتمام."
+  jsonLd={howToSchema}
+>
+  <section class="border-b border-stone-200 bg-white">
+    <div class="container-page py-10 sm:py-12">
+      <Breadcrumbs items={[{ label: 'خانه', href: '/' }, { label: 'مراحل سفارش' }]} />
+      <div class="mt-6 max-w-3xl">
+        <p class="eyebrow mb-4">راهنمای سفارش</p>
+        <h1 class="text-3xl leading-tight sm:text-4xl">مراحل سفارش ختم قرآن</h1>
+        <p class="mt-4 text-base leading-8 text-stone-600 sm:text-lg">
+          در این صفحه می‌بینید که سفارش ختم قرآن از ابتدا تا انتها چگونه انجام می‌شود،
+          چه اطلاعاتی لازم است و چه انتظاری از هر مرحله داشته باشید.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-title">
+    <div class="container-page">
+      <SectionHeading
+        id="process-title"
+        eyebrow="فرایند گام‌به‌گام"
+        title="چهار مرحله تا تکمیل سفارش"
+        description="هر مرحله کوتاه است و نیازی به اطلاعات اضافی ندارد. در پایان، امکان ثبت درخواست از طریق فرم فراهم است."
+      />
+
+      <ol class="mt-12 space-y-4">
+        {
+          orderSteps.map((step, index) => (
+            <li class="card sm:p-7">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-700 text-lg font-extrabold text-white">
+                  {(index + 1).toLocaleString('fa-IR')}
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl">{step.title}</h2>
+                  <p class="mt-2 text-sm leading-8 text-stone-600 sm:text-base">{step.description}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20" aria-labelledby="prepare-title">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <SectionHeading
+          id="prepare-title"
+          eyebrow="پیش از شروع"
+          title="چه اطلاعاتی را آماده کنید؟"
+          description="داشتن این موارد باعث می‌شود فرم را سریع‌تر تکمیل کنید و هماهنگی دقیق‌تری انجام شود."
+        />
+        <a href="/order/new" class="btn-primary mt-8">
+          رفتن به فرم ثبت سفارش
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <ul class="space-y-3">
+        {
+          preparationItems.map((item) => (
+            <li class="flex items-start gap-3 rounded-xl border border-stone-200 bg-stone-50/70 p-4 text-sm leading-7 text-stone-700">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                <Icon name="check" class="h-4 w-4" />
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="types-title">
+    <div class="container-page">
+      <SectionHeading
+        id="types-title"
+        eyebrow="انواع ختم"
+        title="کدام نوع ختم را انتخاب کنیم؟"
+        description="اگر هدف مشخصی دارید، نوع ختم را بر همان اساس انتخاب کنید. در صورت تردید، گزینه‌ای نزدیک به هدف خود را برگزینید و در توضیحات، نیت را بنویسید."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {
+          orderTypes.map((type) => (
+            <div class="card">
+              <h3 class="text-lg">{type.label}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-600">{type.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="faq-title">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+      <SectionHeading
+        id="faq-title"
+        eyebrow="سؤال‌های متداول"
+        title="ابهامات رایج درباره سفارش"
+      />
+      <Faq items={faqItems} />
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-20 lg:pb-24">
+    <div class="container-page">
+      <div class="rounded-3xl border border-brand-200 bg-brand-50 px-6 py-10 text-center sm:px-12">
+        <h2 class="text-2xl">همه‌چیز آماده است؟</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-8 text-stone-600">
+          فرم ثبت سفارش را تکمیل کنید. در این نسخه، اطلاعات فقط در مرورگر شما اعتبارسنجی می‌شود
+          و به سرور ارسال نمی‌شود.
+        </p>
+        <a href="/order/new" class="btn-primary mt-6">
+          ثبت سفارش ختم
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+---
+
+<BaseLayout title="صفحه یافت نشد" description="صفحه‌ای که به دنبال آن هستید پیدا نشد." noindex>
+  <section class="section">
+    <div class="container-page">
+      <div class="mx-auto max-w-xl text-center">
+        <p class="text-7xl font-extrabold text-brand-200 sm:text-8xl" aria-hidden="true">۴۰۴</p>
+        <h1 class="mt-4 text-2xl sm:text-3xl">صفحه موردنظر پیدا نشد</h1>
+        <p class="mt-4 text-sm leading-8 text-stone-600 sm:text-base">
+          ممکن است نشانی را اشتباه وارد کرده باشید یا این صفحه جابه‌جا شده باشد.
+          از لینک‌های زیر می‌توانید ادامه دهید.
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/" class="btn-primary">
+            بازگشت به صفحه اصلی
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+          <a href="/order/new" class="btn-outline">ثبت سفارش ختم</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

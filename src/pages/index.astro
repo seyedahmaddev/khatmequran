@@ -1,0 +1,296 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import { site } from '@/config/site';
+import { orderSteps, orderTypes } from '@/config/order';
+
+const features = [
+  {
+    icon: 'shield' as const,
+    title: 'حریم خصوصی اطلاعات',
+    description:
+      'اطلاعات تماس شما فقط برای پیگیری سفارش استفاده می‌شود و در دسترس عموم قرار نمی‌گیرد.',
+  },
+  {
+    icon: 'clock' as const,
+    title: 'فرایند روشن و گام‌به‌گام',
+    description:
+      'از انتخاب نوع ختم تا اعلام اتمام، هر مرحله به‌صورت شفاف توضیح داده شده است.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'هماهنگی انسانی',
+    description:
+      'پس از ثبت درخواست، جزئیات سفارش بررسی و برای هماهنگی با شما ارتباط برقرار می‌شود.',
+  },
+  {
+    icon: 'heart' as const,
+    title: 'مناسب هدیه ثواب',
+    description:
+      'می‌توانید ختم را به نیت خود یا به‌عنوان هدیه ثواب برای عزیزانتان سفارش دهید.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'آیا برای ثبت سفارش باید هزینه‌ای پرداخت کنم؟',
+    answer:
+      'در نسخه فعلی سایت، درگاه پرداخت فعال نیست و هیچ مبلغی به‌صورت آنلاین دریافت نمی‌شود. جزئیات هماهنگی پس از بررسی سفارش به شما اعلام می‌شود.',
+  },
+  {
+    question: 'آیا می‌توانم ختم را به کسی هدیه بدهم؟',
+    answer:
+      'بله. در بخش توضیحات سفارش بنویسید که ختم به نیت چه کسی یا چه مناسبتی است تا هنگام هماهنگی در نظر گرفته شود.',
+  },
+  {
+    question: 'اطلاعات من محرمانه می‌ماند؟',
+    answer:
+      'اطلاعات فرم فقط برای پیگیری همان سفارش استفاده می‌شود. در نسخه فعلی اطلاعات به سروری ارسال نمی‌شود و فرم صرفاً در مرورگر شما اعتبارسنجی می‌شود.',
+  },
+  {
+    question: 'انجام ختم چقدر زمان می‌برد؟',
+    answer:
+      'زمان انجام به نوع و تعداد ختم بستگی دارد. زمان دقیق پس از بررسی درخواست و در مرحله هماهنگی اعلام می‌شود.',
+  },
+  {
+    question: 'آیا می‌توانم سفارش را برای فرد متوفی ثبت کنم؟',
+    answer:
+      'بله. کافی است در توضیحات سفارش ذکر کنید که ختم به نیت فرد متوفی است؛ اطلاعات بیشتر لازم نیست.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="سفارش و مدیریت ختم قرآن"
+  description={site.description}
+  jsonLd={faqSchema}
+>
+  <section class="relative overflow-hidden bg-brand-950 text-white">
+    <div class="absolute inset-0 pattern-grid opacity-30" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 -start-24 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -bottom-40 -end-24 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-gold-200">
+          <Icon name="sparkle" class="h-4 w-4" />
+          سفارش ختم قرآن، ساده و منظم
+        </p>
+
+        <h1 class="mt-6 text-3xl leading-[1.35] font-extrabold text-white sm:text-4xl lg:text-5xl lg:leading-[1.3]">
+          ختم قرآن را با
+          <span class="text-gold-300">آرامش و اطمینان</span>
+          سفارش دهید
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-8 text-brand-100/85 sm:text-lg">
+          سامانه ما برای ثبت و پیگیری سفارش ختم قرآن طراحی شده است؛ از ختم کامل و جزئی
+          تا هدیه ثواب. کافی است نوع ختم را انتخاب کنید و اطلاعات خود را در فرم ثبت کنید.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/order/new" class="btn-gold px-6">
+            ثبت سفارش ختم
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+          <a
+            href="/order"
+            class="btn border border-white/20 bg-white/5 text-white hover:bg-white/10"
+          >
+            مراحل سفارش را ببینید
+          </a>
+        </div>
+
+        <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-brand-100/80">
+          {
+            ['بدون نیاز به ثبت‌نام', 'اطلاعات محرمانه', 'پاسخ‌گویی و پیگیری'].map((item) => (
+              <li class="flex items-center gap-2">
+                <Icon name="check" class="h-4 w-4 text-gold-300" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="absolute inset-0 -rotate-3 rounded-3xl border border-white/10 bg-white/5" aria-hidden="true"></div>
+        <div class="relative rounded-3xl border border-white/15 bg-brand-900/70 p-6 shadow-soft backdrop-blur sm:p-8">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-gold-200">انواع سفارش</p>
+            <span class="rounded-full bg-white/10 px-3 py-1 text-[11px] text-brand-100">بدون قیمت‌گذاری آنلاین</span>
+          </div>
+
+          <ul class="mt-6 space-y-3">
+            {
+              orderTypes.map((type) => (
+                <li class="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-400/15 text-gold-300">
+                    <Icon name="book" class="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span class="block text-sm font-bold text-white">{type.label}</span>
+                    <span class="mt-1 block text-xs leading-6 text-brand-100/75">{type.description}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <a
+            href="/order/new"
+            class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-white/15"
+          >
+            شروع ثبت سفارش
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="container-page">
+      <SectionHeading
+        id="services-title"
+        eyebrow="خدمات ما"
+        title="چه نوع ختمی می‌توانید سفارش دهید؟"
+        description="هر سفارش با توجه به نوع ختم و هدف شما بررسی می‌شود. برای انتخاب مطمئن‌تر، توضیحات هر گزینه را بخوانید."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          orderTypes.map((type) => (
+            <article class="card flex h-full flex-col">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+                <Icon name="book" class="h-6 w-6" />
+              </span>
+              <h3 class="mt-5 text-lg">{type.label}</h3>
+              <p class="mt-2 flex-1 text-sm leading-7 text-stone-600">{type.description}</p>
+              <a
+                href="/order/new"
+                class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 no-underline hover:text-brand-900"
+              >
+                سفارش این ختم
+                <Icon name="arrow" class="h-4 w-4" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="steps-title">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <SectionHeading
+          id="steps-title"
+          eyebrow="فرایند سفارش"
+          title="از انتخاب تا اتمام ختم، در چهار گام"
+          description="فرایند طوری طراحی شده که بدانید در هر مرحله چه اتفاقی می‌افتد و چه اطلاعاتی لازم است."
+        />
+
+        <ol class="space-y-4">
+          {
+            orderSteps.map((step, index) => (
+              <li class="flex gap-4 rounded-2xl border border-stone-200 bg-stone-50/60 p-5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">
+                  {(index + 1).toLocaleString('fa-IR')}
+                </span>
+                <div>
+                  <h3 class="text-base">{step.title}</h3>
+                  <p class="mt-1.5 text-sm leading-7 text-stone-600">{step.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <a href="/order" class="btn-outline">مشاهده توضیحات کامل مراحل</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="container-page">
+      <SectionHeading
+        id="features-title"
+        eyebrow="چرا این سامانه"
+        title="تجربه‌ای ساده، شفاف و قابل پیگیری"
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          features.map((feature) => (
+            <div class="card">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-gold-800">
+                <Icon name={feature.icon} class="h-5 w-5" />
+              </span>
+              <h3 class="mt-4 text-base">{feature.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-600">{feature.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="faq-title">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+      <SectionHeading
+        id="faq-title"
+        eyebrow="پرسش‌های متداول"
+        title="پاسخ چند سؤال پرتکرار"
+        description="اگر پاسخ سؤال خود را پیدا نکردید، از صفحه تماس با ما پیام بگذارید."
+      />
+
+      <Faq items={faqItems} />
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-20 lg:pb-24">
+    <div class="container-page">
+      <div class="overflow-hidden rounded-3xl bg-brand-900 px-6 py-12 text-center shadow-soft sm:px-12">
+        <h2 class="text-2xl text-white sm:text-3xl">آماده ثبت سفارش ختم قرآن هستید؟</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-8 text-brand-100/80 sm:text-base">
+          اطلاعات خود را در فرم ثبت سفارش وارد کنید تا درخواست شما برای بررسی و هماهنگی ثبت شود.
+        </p>
+        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/order/new" class="btn-gold px-6">
+            ثبت سفارش
+            <Icon name="arrow" class="h-4 w-4" />
+          </a>
+          <a href="/contact" class="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">
+            تماس با ما
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
